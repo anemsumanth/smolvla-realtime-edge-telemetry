@@ -1,0 +1,38 @@
+[
+  {
+    "mode": "1. Sync FP32 (K=10)",
+    "span": "vla_chunk_inference",
+    "step": 0,
+    "duration_ms": 891.78
+  },
+  {
+    "mode": "1. Sync FP32 (K=10)",
+    "span": "vla_chunk_inference",
+    "step": 50,
+    "duration_ms": 914.53
+  },
+  {
+    "mode": "2. Sync AMP-FP16 (K=10)",
+    "span": "vla_chunk_inference",
+    "step": 0,
+    "duration_ms": 2902.85
+  },
+  {
+    "mode": "2. Sync AMP-FP16 (K=10)",
+    "span": "vla_chunk_inference",
+    "step": 50,
+    "duration_ms": 2899.27
+  },
+  {
+    "mode": "3. Async AMP-FP16 (K=10)",
+    "span": "async_policy_server_chunk",
+    "chunk_id": 1,
+    "duration_ms": 2923.44
+  },
+  {
+    "mode": "4. Async AMP-FP16 (K=2)",
+    "span": "async_policy_server_chunk",
+    "chunk_id": 1,
+    "duration_ms": 2336.46
+  }
+]

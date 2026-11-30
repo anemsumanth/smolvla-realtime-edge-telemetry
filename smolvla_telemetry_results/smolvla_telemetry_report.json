@@ -1,0 +1,88 @@
+{
+  "hardware": {
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce GTX 1650",
+    "vram_total_mb": 4095.7,
+    "cuda_version": "12.6",
+    "pytorch_version": "2.14.1+cu126"
+  },
+  "config": {
+    "model_id": "lerobot/smolvla_base",
+    "control_freq_hz": 20.0,
+    "chunk_size": 50,
+    "async_trigger_threshold": 0.7,
+    "warmup_runs": 2,
+    "episode_control_steps": 60,
+    "output_dir": "smolvla_telemetry_results"
+  },
+  "metrics": [
+    {
+      "config_label": "1. Sync FP32 (K=10)",
+      "precision": "float32",
+      "flow_steps": 10,
+      "execution_mode": "Synchronous",
+      "peak_vram_mb": 1796.8,
+      "infer_p50_ms": 903.16,
+      "infer_p95_ms": 913.4,
+      "infer_p99_ms": 914.31,
+      "step_p50_ms": 0.0,
+      "step_p99_ms": 901.18,
+      "slo_budget_ms": 50.0,
+      "deadline_miss_pct": 3.3,
+      "total_wall_sec": 1.806,
+      "effective_hz": 33.2,
+      "speedup_vs_baseline": 1.0
+    },
+    {
+      "config_label": "2. Sync AMP-FP16 (K=10)",
+      "precision": "amp_fp16",
+      "flow_steps": 10,
+      "execution_mode": "Synchronous",
+      "peak_vram_mb": 1790.7,
+      "infer_p50_ms": 2901.06,
+      "infer_p95_ms": 2902.67,
+      "infer_p99_ms": 2902.81,
+      "step_p50_ms": 0.0,
+      "step_p99_ms": 2900.81,
+      "slo_budget_ms": 50.0,
+      "deadline_miss_pct": 3.3,
+      "total_wall_sec": 5.802,
+      "effective_hz": 10.3,
+      "speedup_vs_baseline": 0.31
+    },
+    {
+      "config_label": "3. Async AMP-FP16 (K=10)",
+      "precision": "amp_fp16",
+      "flow_steps": 10,
+      "execution_mode": "Asynchronous",
+      "peak_vram_mb": 1798.8,
+      "infer_p50_ms": 2914.6,
+      "infer_p95_ms": 2922.55,
+      "infer_p99_ms": 2923.26,
+      "step_p50_ms": 0.0,
+      "step_p99_ms": 1198.85,
+      "slo_budget_ms": 50.0,
+      "deadline_miss_pct": 1.7,
+      "total_wall_sec": 2.924,
+      "effective_hz": 20.5,
+      "speedup_vs_baseline": 0.62
+    },
+    {
+      "config_label": "4. Async AMP-FP16 (K=2)",
+      "precision": "amp_fp16",
+      "flow_steps": 2,
+      "execution_mode": "Asynchronous",
+      "peak_vram_mb": 1798.8,
+      "infer_p50_ms": 2331.92,
+      "infer_p95_ms": 2336.0,
+      "infer_p99_ms": 2336.37,
+      "step_p50_ms": 0.0,
+      "step_p99_ms": 958.33,
+      "slo_budget_ms": 50.0,
+      "deadline_miss_pct": 1.7,
+      "total_wall_sec": 2.338,
+      "effective_hz": 25.7,
+      "speedup_vs_baseline": 0.77
+    }
+  ]
+}
