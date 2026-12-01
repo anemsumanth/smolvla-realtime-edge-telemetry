@@ -27,3 +27,30 @@ Empirical systems validation, asynchronous scheduling benchmark, and telemetry o
 |                     v                         |         |                                               |
 |  [6-DoF Actuator Execution (<0.01 ms/pop)]    |         |  [Span Telemetry Emitter -> JSON / PNG]       |
 +-----------------------------------------------+         +-----------------------------------------------+
+
+Quickstart & Reproduction
+Create and activate a virtual environment (uv):
+
+uv venv --python 3.12
+.\.venv\Scripts\Activate.ps1
+Install CUDA PyTorch and LeRobot (smolvla):
+
+uv pip install torch torchvision --index-url [https://download.pytorch.org/whl/cu126](https://download.pytorch.org/whl/cu126)
+uv pip install "lerobot[smolvla]" matplotlib numpy psutil python-pptx
+Run the validation harness & regenerate slides:
+
+python run_smolvla_validation.py
+python generate_smolvla_presentation.py
+
+
+Repository Structure
+├── run_smolvla_validation.py          # PyTorch/CUDA benchmark & async queue telemetry harness
+├── generate_smolvla_presentation.py   # Automated 8-slide widescreen PPTX generator
+├── SmolVLA_Technical_Presentation.pptx# Executive technical slide deck with embedded charts
+├── smolvla_technical_report.pdf       # Full 7-section technical report (math, control, results)
+└── smolvla_telemetry_results/
+    ├── smolvla_telemetry_report.json  # Hardware specs + p50/p95/p99 latency & VRAM telemetry
+    ├── trace_spans.json               # OpenTelemetry-style execution span traces
+    └── smolvla_validation_chart.png   # Side-by-side p99 tail latency & peak VRAM chart
+
+
